@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanam Sa Bukid - Ordering System</title>
+    <link rel="stylesheet" href="/order/orderinguser.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header with Logo and Timer -->
+        <header>
+            <div class="logo-container">
+                <div class="logo-text">
+                    <h1>WANAM SA BUKID</h1>
+                    <p>RESTAURANT</p>
+                    <p class="est">EST.2000</p>
+                </div>
+            </div>
+            <div class="timer-container">
+                <div class="timer">
+                    <span id="time-remaining">60:00</span>
+                    <span>Remaining</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Menu - Will be populated dynamically -->
+        <nav class="category-nav" id="category-nav">
+            <!-- Categories will be loaded here dynamically -->
+        </nav>
+
+        <!-- Menu Categories - Will be populated dynamically -->
+        <div class="menu-categories" id="menu-categories">
+            <!-- Menu sections will be loaded here dynamically -->
+        </div>
+
+        <!-- Order Summary -->
+        <div class="order-summary">
+            <div class="order-header">
+                <h2>Your Order</h2>
+                <button id="clear-order" class="clear-btn">Clear Order</button>
+            </div>
+            <div class="order-items">
+                <!-- Order items will be displayed here -->
+            </div>
+            <div class="order-total">
+                <div class="subtotal">
+                    <span>Subtotal:</span>
+                    <span id="subtotal-amount">₱0.00</span>
+                </div>
+                <div class="total">
+                    <span>Total:</span>
+                    <span id="total-amount">₱0.00</span>
+                </div>
+            </div>
+            <button id="checkout-btn" class="checkout-btn" disabled>Proceed to Checkout</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(255, 255, 255, 0.9); z-index: 9999; display: flex; justify-content: center; align-items: center;">
+        <div style="text-align: center;">
+            <div class="loading-spinner" style="border: 4px solid #f3f3f3; border-top: 4px solid #2d5016; border-radius: 50%; width: 50px; height: 50px; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            <p style="margin-top: 20px; color: #2d5016; font-size: 1.2rem;">Loading menu items...</p>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Confirm Your Order</h2>
+            <div id="checkout-summary">
+                <!-- Order summary will be displayed here -->
+            </div>
+            <div class="modal-actions">
+                <button id="confirm-order" class="confirm-btn">Confirm Order</button>
+                <button class="cancel-btn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Timer Warning Modal -->
+    <div id="timer-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Session Expiring Soon!</h2>
+            <p>Your ordering session will expire in <span id="warning-time">5:00</span> minutes.</p>
+            <p>Please complete your order soon.</p>
+            <button id="close-timer-modal" class="confirm-btn">OK</button>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h2>Order Placed Successfully!</h2>
+            <p>Your order has been sent to the kitchen.</p>
+            <p>Order ID: <strong id="order-id"></strong></p>
+            <button onclick="location.reload()" class="confirm-btn">Place Another Order</button>
+        </div>
+    </div>
+
+    <style>
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Additional styles for dynamic content */
+        .menu-item.unavailable {
+            opacity: 0.6;
+            pointer-events: none;
+        }
+        
+        .menu-item.unavailable::after {
+            content: "Not Available";
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(255, 0, 0, 0.8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .category-empty {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        
+        .category-empty i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 20px;
+        }
+    </style>
+
+    <script src="/order/orderinguser.js"></script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanam sa Bukid - Admin Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="dashboard.css">
+    
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <div class="sidebar">
+            <div class="logo">
+                <img src="logowanam.png" alt="wanam sa bukid logo" width="100" height="100">
+                <h1>Wanam sa Bukid</h1>
+                <p>Admin Dashboard</p>
+            </div>
+            
+            <div class="user-info">
+                <div class="avatar" id="user-avatar">SA</div>
+                <div class="user-details">
+                    <h3 id="user-name">Super Admin</h3>
+                    <p id="user-role">superadmin@wanam.com</p>
+                </div>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li class="active"><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> <span>Dashboard</span></a></li>
+                    <li><a href="/admin/modules/reservation.html"><i class="fas fa-calendar-check"></i> <span>Reservations</span></a></li>
+                    <li><a href="/admin/modules/ordering.html"><i class="fas fa-shopping-cart"></i> <span>Ordering</span></a></li>
+                    <li><a href="/admin/modules/salesreport.html"><i class="fas fa-chart-line"></i> <span>Sales Reports</span></a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                    <li><a href="menuman.html"><i class="fas fa-utensils"></i> <span>Menu Management</span></a></li>
+                    
+                    
+                    <li><a href="#" id="logout-btn"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+                </ul>
+            </nav>
+            
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content">
+            <header>
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search...">
+                </div>
+                <div class="header-actions">
+                    
+                    <div class="user-menu">
+                        <img src="https://ui-avatars.com/api/?name=Super+Admin&background=f11f1f&color=fff" alt="Admin">
+                        <span id="header-user-name">Super Admin</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+            
+            <!-- Dashboard Overview -->
+            <section class="dashboard-overview">
+                <h2>Dashboard Overview</h2>
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coins"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-revenue">₱0</h3>
+                            <p>Today's Revenue</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i> 0.0%
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="today-reservations">0</h3>
+                            <p>Today's Reservations</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i> 0.0%
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-utensils"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="menu-items">0</h3>
+                            <p>Menu Items</p>
+                        </div>
+                        <div class="stat-trend">
+                            <i class="fas fa-minus"></i> 0.0%
+                        </div>
+                    </div>
+                    
+                </div>
+            </section>
+            
+            <!-- Modules Section -->
+            <section class="modules-section">
+                
+                
+                <!-- Sales Report Module -->
+                <div class="module-card">
+                    <div class="module-header">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Sales Report Module</h3>
+                        <span class="badge">Today: ₱0</span>
+                    </div>
+                    <div class="module-content">
+                        <div class="report-tabs">
+                            <button class="tab-btn active">Daily</button>
+                            <button class="tab-btn">Weekly</button>
+                            <button class="tab-btn">Monthly</button>
+                            <button class="tab-btn">Yearly</button>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <canvas id="salesChart"></canvas>
+                        </div>
+                        
+                        <div class="sales-summary">
+                            <div class="summary-item">
+                                <h4>₱0</h4>
+                                <p>Today's Revenue</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4>₱0</h4>
+                                <p>Weekly Revenue</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4>0</h4>
+                                <p>Orders Today</p>
+                            </div>
+                            <div class="summary-item">
+                                <h4>₱0</h4>
+                                <p>Avg. Order Value</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                
+            </section>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>
